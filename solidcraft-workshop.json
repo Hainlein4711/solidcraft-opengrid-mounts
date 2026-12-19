@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "opengrid-mounts",
+  "name": "openGrid & Underware Mounts",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "Parametric 28 mm openGrid, Multiconnect & Underware attachments: place openGrid snaps or Multiconnect slots on flat faces, plus cable channels & brick cradles.",
+  "description": "README.md",
+  "category": "organizers",
+  "tags": [
+    "opengrid",
+    "underware",
+    "multiconnect",
+    "cable-management",
+    "gridfinity",
+    "wall-mount",
+    "organizer",
+    "3d-printing",
+    "mounting",
+    "desk"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "opengrid-mounts-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-snap.png",
+      "role": "image"
+    },
+    {
+      "path": "images/multiconnect-slot.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cable-channel.png",
+      "role": "image"
+    },
+    {
+      "path": "images/brick-cradle.png",
+      "role": "image"
+    }
+  ]
+}

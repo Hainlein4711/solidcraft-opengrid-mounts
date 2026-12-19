@@ -1,0 +1,152 @@
+{
+  "id": "opengrid-mounts",
+  "name": "openGrid & Underware Mounts",
+  "version": "0.1.0",
+  "min_host_version": "0.57.0",
+  "description": "Parametric 28 mm openGrid, Multiconnect, and Underware attachments: place openGrid snaps or support-free Multiconnect slots on any flat face, or generate cable channels and power-brick cradles.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "opengrid-mounts.wasm",
+    "commands": [
+      "inspect.measure",
+      "model.faces",
+      "solid.box",
+      "solid.cylinder",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish",
+      "solid.extrude"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "openGrid Mounts",
+        "entries": ["attach-snap", "multiconnect-slot", "cable-channel", "brick-cradle"]
+      }
+    ],
+    "entries": [
+      {
+        "name": "attach-snap",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach openGrid Snaps",
+          "x-solidcraft-field-order": "declared",
+          "required": ["faces"],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces where 28 mm pitch openGrid snaps will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": { "version": 1, "accept": ["face"] }
+            },
+            "board_profile": {
+              "type": "string",
+              "title": "openGrid board profile",
+              "default": "full",
+              "oneOf": [
+                { "const": "full", "title": "Full board (6.8 mm)" },
+                { "const": "lite", "title": "Lite board (4.0 mm)" }
+              ]
+            },
+            "columns": { "type": "integer", "title": "Columns (28 mm pitch)", "default": 2, "minimum": 1, "maximum": 6 },
+            "rows": { "type": "integer", "title": "Rows (28 mm pitch)", "default": 1, "minimum": 1, "maximum": 4 },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.8 },
+            "angle": { "type": "number", "title": "Rotation on face (°)", "default": 0.0, "minimum": 0.0, "maximum": 360.0 }
+          }
+        }
+      },
+      {
+        "name": "multiconnect-slot",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach Multiconnect Slots & Snaps",
+          "x-solidcraft-field-order": "declared",
+          "required": ["faces"],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces to cut support-free Multiconnect slots.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": { "version": 1, "accept": ["face"] }
+            },
+            "columns": { "type": "integer", "title": "Columns (28 mm pitch)", "default": 2, "minimum": 1, "maximum": 6 },
+            "rows": { "type": "integer", "title": "Rows (28 mm pitch)", "default": 1, "minimum": 1, "maximum": 3 },
+            "board_profile": {
+              "type": "string",
+              "title": "openGrid board profile",
+              "default": "full",
+              "oneOf": [
+                { "const": "full", "title": "Full board (6.8 mm)" },
+                { "const": "lite", "title": "Lite board (4.0 mm)" }
+              ]
+            },
+            "generate_snaps": { "type": "boolean", "title": "Generate flat-printed snap connectors on Z = 0", "default": true },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.8 },
+            "angle": { "type": "number", "title": "Rotation on face (°)", "default": 0.0, "minimum": 0.0, "maximum": 360.0 }
+          }
+        }
+      },
+      {
+        "name": "cable-channel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Underware Cable Channel",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "shape": {
+              "type": "string",
+              "title": "Channel shape",
+              "default": "straight",
+              "oneOf": [
+                { "const": "straight", "title": "Straight channel" },
+                { "const": "elbow-90", "title": "90° elbow" },
+                { "const": "t-junction", "title": "T-junction" }
+              ]
+            },
+            "grid_length": { "type": "integer", "title": "Length (28 mm grid units)", "default": 4, "minimum": 2, "maximum": 8 },
+            "channel_width": { "type": "number", "title": "Inner channel width (mm)", "default": 20.0, "minimum": 12.0, "maximum": 45.0 },
+            "channel_height": { "type": "number", "title": "Inner channel height (mm)", "default": 18.0, "minimum": 10.0, "maximum": 40.0 },
+            "wall": { "type": "number", "title": "Wall thickness (mm)", "default": 2.4, "minimum": 2.0, "maximum": 5.0 },
+            "snap_lips": { "type": "boolean", "title": "Top cable retention lips", "default": true },
+            "board_profile": {
+              "type": "string",
+              "title": "openGrid board profile",
+              "default": "full",
+              "oneOf": [
+                { "const": "full", "title": "Full board (6.8 mm)" },
+                { "const": "lite", "title": "Lite board (4.0 mm)" }
+              ]
+            },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.8 }
+          }
+        }
+      },
+      {
+        "name": "brick-cradle",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Power-Brick / Hub Cradle",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "brick_width": { "type": "number", "title": "Power-brick width (mm)", "default": 52.0, "minimum": 25.0, "maximum": 120.0 },
+            "brick_thickness": { "type": "number", "title": "Power-brick thickness (mm)", "default": 30.0, "minimum": 18.0, "maximum": 65.0 },
+            "grid_length": { "type": "integer", "title": "Cradle length (28 mm grid units)", "default": 3, "minimum": 2, "maximum": 8 },
+            "wall": { "type": "number", "title": "Wall thickness (mm)", "default": 3.2, "minimum": 2.4, "maximum": 6.0 },
+            "open_ends": { "type": "boolean", "title": "Open ends for cables", "default": true },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.3, "minimum": 0.0, "maximum": 0.8 }
+          }
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-opengrid-mounts"
+  }
+}
